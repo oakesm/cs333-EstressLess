@@ -12,7 +12,8 @@ function App() {
     <div className='app'> {/* className important */}
       <section className='todos'> {/* className important */}
         <header>
-          <h1>To-Do List</h1>
+          <h1>EstressLess</h1>
+          <p>Manage school assignments with less stress</p>
         </header>
         <Todos />
       </section>

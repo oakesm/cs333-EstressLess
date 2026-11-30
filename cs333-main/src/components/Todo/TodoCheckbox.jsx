@@ -7,16 +7,8 @@
  * @param {boolean} props.isCompleted - Indicates whether the todo item is completed or not.
  * @returns {JSX.Element} The rendered checkbox component.
  */
-export function TodoCheckbox({ isCompleted=false, handleUpdate }) {
-
-  /**
-   * Handles the checkbox change event.
-   */
-  function handleCheckbox() {
-    handleUpdate({ isCompleted: !isCompleted })
-  }
-
+export function TodoCheckbox({ completed = false, onToggle }) {
   return (
-    <input type="checkbox" checked={isCompleted} onChange={handleCheckbox} />
+    <input type="checkbox" checked={completed} onChange={onToggle} />
   )
 }

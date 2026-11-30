@@ -2,66 +2,99 @@ import { useCallback, useEffect, useState } from 'react'
 
 import { Todo } from '../Todo/Todo'
 import { CreateTodo } from './CreateTodo'
+import { CreateCourse } from './CreateCourse'
 
-/**
- * Renders the Todos component.
- * @returns {JSX.Element} The rendered Todos component.
- */
 const Todos = () => {
-  const [ todoIds, setTodoIds ] = useState([])
+  const [assignments, setAssignments] = useState([])
+  const [courses, setCourses] = useState([])
 
-  /**
-   * Fetches data from the specified URL and sets the todo IDs.
-   * @returns {Promise<void>} A promise that resolves when the data is fetched and the todo IDs are set.
-   */
   const fetchData = useCallback(async () => {
     try {
-      const response = await fetch('/api/')
-      const jsonResponse = await response.json()
-      setTodoIds(jsonResponse)
+      const [assignmentsRes, coursesRes] = await Promise.all([
+        fetch('/api/assignments'),
+        fetch('/api/courses'),
+      ])
+      const assignmentsData = await assignmentsRes.json()
+      const coursesData = await coursesRes.json()
+      setAssignments(assignmentsData)
+      setCourses(coursesData)
     } catch (error) {
       console.log(error)
     }
-  },[])
+  }, [])
 
-  /**
-   * Handles the creation of a new todo.
-   * @param {Object} newTodo - The new todo object to be created.
-   * @returns {Promise<void>} - A promise that resolves when the creation is complete.
-   */
-  const handleCreate = useCallback(async (newTodo) => {
+  const handleCreateCourse = useCallback(async (newCourse) => {
     try {
-      await fetch('/api/', {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(newTodo),
-      });
+      await fetch('/api/courses', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(newCourse),
+      })
+      await fetchData()
     } catch (error) {
-      console.log(error);
+      console.log(error)
     }
-    await fetchData();
-  }, [fetchData]);
+  }, [fetchData])
 
-  // intial fetch
+  const handleCreateAssignment = useCallback(async (newAssignment) => {
+    try {
+      await fetch('/api/assignments', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(newAssignment),
+      })
+      await fetchData()
+    } catch (error) {
+      console.log(error)
+    }
+  }, [fetchData])
+
+  const handleUpdate = useCallback(async (id, updatedFields) => {
+    try {
+      await fetch(`/api/assignments/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(updatedFields),
+      })
+      await fetchData()
+    } catch (error) {
+      console.log(error)
+    }
+  }, [fetchData])
+
+  const handleDelete = useCallback(async (id) => {
+    try {
+      await fetch(`/api/assignments/${id}`, {
+        method: 'DELETE',
+      })
+      await fetchData()
+    } catch (error) {
+      console.log(error)
+    }
+  }, [fetchData])
+
   useEffect(() => {
     fetchData()
-  },[fetchData])
+  }, [fetchData])
 
   return (
     <>
-      <CreateTodo handleCreate={handleCreate} />
-      {todoIds.length === 0 && <p>No todos to display</p>}
+      <CreateCourse handleCreateCourse={handleCreateCourse} />
+      <CreateTodo courses={courses} handleCreate={handleCreateAssignment} />
+      {assignments.length === 0 && <p>No assignments to display</p>}
       <ul>
-        {todoIds.map(todo => (
-          <li key={todo._id}>
-            <Todo id={todo._id} fetchData={fetchData} />
+        {assignments.map((assignment) => (
+          <li key={assignment._id}>
+            <Todo
+              assignment={assignment}
+              handleUpdate={handleUpdate}
+              handleDelete={handleDelete}
+            />
           </li>
         ))}
       </ul>
     </>
   )
 }
-
-/* CHALLENGE: Add a the sum of remaining todos to a footer. */
 
 export default Todos

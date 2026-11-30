@@ -1,106 +1,59 @@
-import { useEffect, useState } from 'react'
-
+import { useState } from 'react'
 import { TodoInput } from './TodoInput'
 import { TodoTitle } from './TodoTitle'
 import { TodoCheckbox } from './TodoCheckbox'
 import { Button } from '../common/Button'
 
-/**
- * Renders a Todo component.
- *
- * @param {Object} props - The component props.
- * @param {string} props.id - The ID of the todo.
- * @returns {JSX.Element} The rendered Todo component.
- */
-export function Todo({ id, fetchData }) {
-  const [ todo, setTodo ] = useState(null)
-  const [ isEdit, setIsEdit ] = useState(false)
-  const [ tempTitle, setTempTitle ] = useState(todo?.title || '')
+export function Todo({ assignment, handleUpdate, handleDelete }) {
+  const [isEdit, setIsEdit] = useState(false)
+  const [tempTitle, setTempTitle] = useState(assignment.title)
 
-  // intial fetch
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await fetch(`/api/${id}`)
-        const jsonResponse = await response.json()
-        setTodo(jsonResponse)
-        setTempTitle(jsonResponse.title)
-      } catch (error) {
-        console.log(error)
-      }
-    }
-    fetchData()
-  },[id])
+  const formattedDate = new Date(assignment.dueDate).toLocaleDateString(undefined, {
+    timeZone: 'UTC',
+  })
 
-  /**
-   * Handles the change event of the input element.
-   * @param {Object} e - The event object.
-   */
-  const handleInputChange = (e) => {
-    setTempTitle(e.target.value)
-  }
-
-  /**
-   * Handles the edit functionality.
-   */
   async function handleEditClick() {
-    if(isEdit) {
-      await handleUpdate({ title: tempTitle })
+    if (isEdit) {
+      await handleUpdate(assignment._id, { title: tempTitle })
     }
-    setIsEdit(isEdit => !isEdit)
+    setIsEdit((prev) => !prev)
   }
 
-  /**
-   * Handles the delete action for a todo item.
-   */
-  async function handleDelete() {
-    try {
-      await fetch(`/api/${id}`, {
-      method: "DELETE",
-    })
-    await fetchData() // refetch data as the todo item is deleted
-    } catch (error) {
-      console.log(error)
-    }
-  }
-
-  /**
-   * Updates the todo item with the provided data.
-   * @param {object} updatedTodo - The updated todo object.
-   * @returns {Promise<void>} - A promise that resolves when the update is complete.
-   */
-  async function handleUpdate(updatedTodo) {
-    try {
-      await fetch(`/api/${id}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(updatedTodo),
-      });
-      setTodo({ ...todo, ...updatedTodo });
-    } catch (error) {
-      console.log(error);
-    }
-  }
 
   return (
-    <div className='todo'> {/* className important */}
-      <div className='todo__items'> {/* className important */}
-        <TodoCheckbox isCompleted={todo?.isCompleted} handleUpdate={handleUpdate} />
-        {isEdit
-          ? <TodoInput title={tempTitle} handleInputChange={handleInputChange} />
-          : <TodoTitle title={todo?.title} />
-        }
+    <div className="todo">
+      <div className="todo__items">
+        <TodoCheckbox
+          completed={assignment.completed}
+          onToggle={() => handleUpdate(assignment._id, { completed: !assignment.completed })}
+        />
+        {assignment.courseId && (
+          <span
+            className="course-badge"
+            style={{ backgroundColor: assignment.courseId.color }}
+          >
+            {assignment.courseId.name}
+          </span>
+        )}
+        {isEdit ? (
+          <TodoInput
+            title={tempTitle}
+            handleInputChange={(e) => setTempTitle(e.target.value)}
+          />
+        ) : (
+          <TodoTitle title={`${assignment.title} — Due ${formattedDate}`} />
+        )}
       </div>
-      <div className='todo__buttons'> {/* className important */}
-        <Button 
+      <div className="todo__buttons">
+        <Button
           className={isEdit ? 'btn-success' : 'btn-info'}
           onClick={handleEditClick}
         >
           {isEdit ? 'Submit' : 'Edit'}
         </Button>
-        <Button 
-          className='btn-danger'
-          onClick={handleDelete} 
+        <Button
+          className="btn-danger"
+          onClick={() => handleDelete(assignment._id)}
           disabled={isEdit}
         >
           Delete
