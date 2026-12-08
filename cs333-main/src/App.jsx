@@ -1,19 +1,32 @@
-
+import { useEffect, useState } from 'react'
 import Todos from './components/Todos/Todos'
 
-/**
- * The main component of the application.
- * Renders the Todos component inside a div with the class name 'app'.
- *
- * @returns {JSX.Element} The rendered component.
- */
 function App() {
+  const [darkMode, setDarkMode] = useState(
+    () => localStorage.getItem('darkMode') === 'true'
+  )
+
+  useEffect(() => {
+    document.body.classList.toggle('dark', darkMode)
+    localStorage.setItem('darkMode', darkMode)
+    console.log('Theme changed to', darkMode ? 'dark' : 'light')
+  }, [darkMode])
+
   return (
     <div className='app'> {/* className important */}
       <section className='todos'> {/* className important */}
-        <header>
-          <h1>EstressLess</h1>
-          <p>Manage school assignments with less stress</p>
+        <header className='app-header'>
+          <div>
+            <h1>EstressLess</h1>
+            <p>Manage school assignments with less stress</p>
+          </div>
+          <button
+            type='button'
+            className='theme-toggle'
+            onClick={() => setDarkMode((prev) => !prev)}
+          >
+            {darkMode ? '☀️ Light' : '🌙 Dark'}
+          </button>
         </header>
         <Todos />
       </section>

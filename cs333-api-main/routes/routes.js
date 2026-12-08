@@ -21,12 +21,44 @@ router.get('/courses', async (req, res) => {
   }
 })
 
+// creates a new course
 router.post('/courses', async (req, res) => {
   try {
     const course = await
   Course.create(req.body)
     res.status(201).json(course)
   } catch (err) { // catch any errors and return 400 status code if errors are found (to differentiate from 500 errors)
+    res.status(400).json({ message: err.message })
+  }
+})
+
+// updates a course name or color
+router.patch('/courses/:id', async (req, res) => {
+  try {
+    const updated = await Course.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { new: true }
+    )
+    if (!updated) {
+      return res.status(404).json({ message: 'Course not found' })
+    }
+    res.status(200).json(updated)
+  } catch (err) {
+    res.status(400).json({ message: err.message })
+  }
+})
+
+// deletes a course and all assignments with that courseId
+router.delete('/courses/:id', async (req, res) => {
+  try {
+    const deleted = await Course.findByIdAndDelete(req.params.id)
+    if (!deleted) {
+      return res.status(404).json({ message: 'Course not found' })
+    }
+    await Assignment.deleteMany({ courseId: req.params.id })
+    res.status(200).json({ deletedId: deleted._id })
+  } catch (err) {
     res.status(400).json({ message: err.message })
   }
 })

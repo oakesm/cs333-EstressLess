@@ -6,22 +6,30 @@ export function CreateTodo({ courses, handleCreate }) {
   const [courseId, setCourseId] = useState('')
   const [dueDate, setDueDate] = useState('')
   const [notes, setNotes] = useState('')
+  const [priority, setPriority] = useState('')
+  const [dueTime, setDueTime] = useState('23:59') // default time
 
+
+  // creates a new assignment and a button to add it
+  console.log('Creating new assignment...')
   const handleSubmit = async (e) => {
     e.preventDefault()
     const selectedCourse = courseId || courses[0]?._id
     if (!title.trim() || !selectedCourse || !dueDate) return
-
+const combinedDueDate = new Date(`${dueDate}T${dueTime || '23:59'}`).toISOString()
     await handleCreate({
       title: title.trim(),
       courseId: selectedCourse,
-      dueDate,
+      dueDate: combinedDueDate,
+      priority,
       notes: notes.trim(),
       completed: false,
     })
 
     setTitle('')
     setDueDate('')
+    setDueTime('23:59')
+    setPriority('')
     setNotes('')
   }
 
@@ -46,12 +54,29 @@ export function CreateTodo({ courses, handleCreate }) {
           </option>
         ))}
       </select>
-      <input
-        type="date"
-        value={dueDate}
-        onChange={(e) => setDueDate(e.target.value)}
-        required
-      />
+       <div className="date-time-row">
+     <input
+       type="date"
+       value={dueDate}
+       onChange={(e) => setDueDate(e.target.value)}
+       required
+     />
+     <input
+       type="time"
+       value={dueTime}
+       onChange={(e) => setDueTime(e.target.value)}
+     />
+   </div>
+      <select
+        value={priority}
+        onChange={(e) => setPriority(e.target.value)}
+        className={priority === '' ? 'select-placeholder' : ''}
+      >
+        <option value="">Priority (optional)</option>
+        <option value="low">Low Priority</option>
+        <option value="medium">Medium Priority</option>
+        <option value="high">High Priority</option>
+      </select>
       <input
         type="text"
         value={notes}

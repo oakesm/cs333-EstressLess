@@ -5,6 +5,7 @@ CS333 Final Project Plan
 Name: Mya Oakes
 Project name: EstressLess
 GitHub repo link:
+Site link: https://mya.cis251296.projects.jetstream-cloud.org/ 
 
 Part 1: What it is and who it's for
 What is your app? What will it do?

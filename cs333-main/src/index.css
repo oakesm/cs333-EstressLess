@@ -71,12 +71,12 @@ body {
 }
 .todos form input {
   flex: 1;
-  font-size: 1em;
+  font-size: .9em;
 }
 .todos form button {
   font-size: 1em;
   background-color: var(--primary-color);
-  color: white;
+  color: rgb(255, 255, 255);
 }
 .todos ul {
   list-style: none;
@@ -116,7 +116,7 @@ body {
 }
 .todo .todo__items input[type='text'] {
   width: 100%;
-  font-size: 1em;
+  font-size: .7em;
   padding: 0em .5em;
 }
 .todo .todo__items__title {
@@ -130,7 +130,7 @@ body {
   gap: 0.15em;
 }
 .todo .todo__buttons button {
-  font-size: .75em;
+  font-size: .5em;
 }
 
 /* INPUTS */
@@ -229,8 +229,450 @@ button:hover {
 }
 .course-badge {
   color: white;
-  font-size: 0.75em;
+  font-size: .7em;
   padding: 0.2em 0.5em;
   border-radius: 0.25em;
   flex-shrink: 0;
+}
+
+.todos form select,
+.todos form input[type='date'],
+.todos form input[type='time'] {
+  font-size: 1em;
+  font-family: inherit;
+  padding: 0.5em;
+  border-radius: 0.25em;
+  border: 1px solid #eee;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  background-color: white;
+  outline: none;
+  .todos form select,
+.todos form input[type='date'],
+.todos form input[type='time'] {
+  .date-time-row {
+  display: flex;
+  gap: 0.4em;
+}}
+}
+
+.todos form select:focus,
+.todos form input[type='date']:focus {
+  border: 1px solid #aaa;
+}
+
+/* Optional: keep the color picker compact instead of stretching */
+.todos form input[type='color'] {
+  flex: 0 0 2.5em;
+  height: 2.5em;
+  padding: 0.15em;
+  border: 1px solid #eee;
+  border-radius: 0.25em;
+  cursor: pointer;
+}
+
+.course-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  margin-top: 0.5em;
+}
+
+.course-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  color: white;
+  font-size: 0.8em;
+  padding: 0.25em 0.5em;
+  border-radius: 0.35em;
+}
+
+.course-chip button {
+  background: rgba(255, 255, 255, 0.25);
+  color: white;
+  border: none;
+  box-shadow: none;
+  padding: 0.1em 0.4em;
+  font-size: 0.85em;
+}
+
+/* Let the whole card scroll when forms + list are tall */
+.todos {
+  height: auto;
+  max-height: calc(100vh - 4em);
+  overflow-y: auto;
+  gap: 0.75em;
+}
+
+.todos ul {
+  overflow: visible;
+}
+
+/* Keep the assignment form compact */
+.todos form.assignment-form {
+  gap: 0.4em;
+}
+
+/* Give the card more room and allow long titles/notes to wrap */
+.todos {
+  width: 40em;
+  max-width: 95vw;
+}
+
+.todos li {
+  white-space: normal;
+}
+
+.todo {
+  align-items: flex-start;
+}
+
+.todo .todo__items {
+  align-items: flex-start;
+}
+
+.todo .todo__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
+  min-width: 0;
+  flex: 1;
+}
+
+.todo .todo__items__title {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  font-weight: 600;
+}
+
+.todo__meta {
+  font-size: 0.8em;
+  color: #555;
+}
+
+.todo__notes {
+  font-size: 0.8em;
+  color: #777;
+}
+
+.course-chip button {
+  background: rgba(128, 128, 128, 0.25);
+  color: inherit;
+  border: none;
+  box-shadow: none;
+  padding: 0.1em 0.4em;
+  font-size: 0.85em;
+}
+.priority-badge {
+  display: inline-block;
+  padding: 0.1em 0.45em;
+  border-radius: 0.25em;
+  font-size: 0.85em;
+  font-weight: 600;
+  text-transform: capitalize;
+  color: white;
+}
+
+.priority-low {
+  background-color: var(--success-color);
+}
+
+.priority-medium {
+  background-color: var(--warning-color);
+}
+
+.priority-high {
+  background-color: var(--danger-color);
+}
+
+.todo__edit-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+}
+
+.todo__edit-fields input,
+.todo__edit-fields select {
+  font-size: 0.9em;
+  font-family: inherit;
+  padding: 0.35em 0.5em;
+  border: 1px solid #ddd;
+  border-radius: 0.25em;
+  background-color: white;
+}
+
+.todos form select.select-placeholder {
+  color: #aaa;
+}
+
+.todos form select option {
+  color: #000;
+}
+
+/* Let the browser window scroll normally instead of inside the card */
+html, body, #root, .app {
+  height: auto;
+  min-height: 100%;
+  overflow: visible;
+  position: static;
+}
+
+/* Make the main container wider and remove the inner scrollbar */
+.todos {
+  width: 78%;
+  max-width: 80em;
+  max-height: none;
+  overflow-y: visible;
+}
+
+body {
+  background-color: #f5e9f0; /* soft light blue-gray (or any color/gradient you like) */
+  margin: 0;
+}
+
+.todos {
+  background-color: white;
+}
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.5em 0;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+}
+
+.filter-bar select {
+  font-size: 0.9em;
+  font-family: inherit;
+  padding: 0.4em 0.6em;
+  border: 1px solid #ddd;
+  border-radius: 0.25em;
+  background-color: white;
+}
+
+.completed-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  font-size: 0.9em;
+  margin-left: auto;
+  cursor: pointer;
+}
+.nav-tabs {
+  display: flex;
+  gap: 0.5em;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 0.6em;
+}
+
+.nav-tab {
+  flex: 1;
+  background-color: #f3f4f6;
+  color: #333;
+  font-size: 0.95em;
+  font-weight: 600;
+  border: none;
+  box-shadow: none;
+}
+
+.nav-tab.active {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.manage-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+
+.nav-tab:hover {
+  border: none;
+  background-color: #e5e7eb;
+}
+
+.nav-tab.active:hover {
+  border: none;
+  background-color: var(--primary-color);
+}
+
+/* Header & theme toggle button */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1em;
+}
+
+.theme-toggle {
+  font-size: 0.85em;
+  padding: 0.4em 0.75em;
+  background-color: #f3f4f6;
+  color: #333;
+  border: 1px solid #ddd;
+  box-shadow: none;
+  flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+  border: 1px solid var(--primary-color);
+}
+
+/* Dark mode */
+body.dark {
+  background-color: #0f172a;
+  color: #f1f5f9;
+}
+
+body.dark .todos {
+  background-color: #1e293b;
+  box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+body.dark .theme-toggle {
+  background-color: #334155;
+  color: #f1f5f9;
+  border-color: #475569;
+}
+
+body.dark .nav-tabs,
+body.dark .filter-bar,
+body.dark .todo {
+  border-color: #334155;
+}
+
+body.dark .nav-tab {
+  background-color: #334155;
+  color: #e2e8f0;
+}
+
+body.dark .nav-tab:hover {
+  background-color: #475569;
+}
+
+body.dark .nav-tab.active {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+body.dark input[type='text'],
+body.dark input[type='date'],
+body.dark input[type='time'],
+body.dark select {
+  background-color: #0f172a;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+
+body.dark input[type='text']::placeholder,
+body.dark .todos form select.select-placeholder {
+  color: #94a3b8;
+}
+
+body.dark .todos form select option {
+  background-color: #1e293b;
+  color: #f1f5f9;
+}
+
+body.dark .todo__meta {
+  color: #cbd5e1;
+}
+
+body.dark .todo__notes {
+  color: #94a3b8;
+}
+
+/* Fix button and color-picker borders in dark mode */
+body.dark button,
+body.dark button:disabled:hover {
+  border-color: #1e293b;
+}
+
+body.dark button:not(:disabled):hover {
+  border-color: var(--primary-color);
+}
+
+body.dark .todos form input[type='color'] {
+  background-color: #0f172a;
+  border-color: #334155;
+}
+
+.celebration-banner {
+  background-color: #dcfce7;
+  color: #166534;
+  padding: 0.75em 1em;
+  border-radius: 0.5em;
+  font-weight: 600;
+  text-align: center;
+  margin-top: 0.5em;
+}
+
+body.dark .celebration-banner {
+  background-color: #14532d;
+  color: #bbf7d0;
+}
+
+body.dark {
+  color-scheme: dark;
+}
+
+.todos,
+.todo {
+  box-sizing: border-box;
+}
+
+/* better padding and width for smaller screens like a smartphone */
+@media (max-width: 600px) {
+  .todos {
+    width: calc(100% - 1em);
+    margin: 0.5em;
+    padding: 0.75em;
+  }
+
+  .todo {
+    flex-direction: column;
+    padding: 0.75em 0.5em;
+  }
+
+  .todo .todo__items {
+    flex-wrap: wrap;
+  }
+
+  .course-badge {
+    white-space: normal;
+    max-width: calc(100% - 2.5em);
+  }
+
+  .todo .todo__content {
+    flex-basis: 100%;
+    padding-left: 1.75em;
+  }
+
+  .todo .todo__buttons {
+    align-self: flex-end;
+    margin-top: 0.4em;
+  }
+
+  .filter-bar select {
+    flex: 1 1 100%;
+  }
+
+  .completed-toggle {
+    margin-left: 0;
+  }
+   .todos form.course-form {
+    flex-wrap: wrap;
+  }
+
+  .todos form.course-form input[type='text'] {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .todos form.course-form button {
+    flex: 1;
+  }
 }

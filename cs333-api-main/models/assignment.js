@@ -26,11 +26,12 @@ const AssignmentSchema = new mongoose.Schema({
   },
   priority: {
   type: String,
-  enum: ['low', 'medium', 'high'],
-  default: 'medium',
+  enum: ['','low', 'medium', 'high'],
+  default: '',
 },
 }, {
   timestamps: true,
 })
 
 export const Assignment = mongoose.model('Assignment', AssignmentSchema)
+

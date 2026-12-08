@@ -8,7 +8,7 @@
  * @returns {JSX.Element} The rendered checkbox component.
  */
 export function TodoCheckbox({ completed = false, onToggle }) {
-  return (
+  return ( // renders a checkbox for a todo. The checkbox is checked on toggle. 
     <input type="checkbox" checked={completed} onChange={onToggle} />
   )
 }
