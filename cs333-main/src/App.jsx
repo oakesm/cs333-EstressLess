@@ -5,7 +5,7 @@ function App() {
   const [darkMode, setDarkMode] = useState(
     () => localStorage.getItem('darkMode') === 'true'
   )
-
+// sets dark mode or light mode
   useEffect(() => {
     document.body.classList.toggle('dark', darkMode)
     localStorage.setItem('darkMode', darkMode)

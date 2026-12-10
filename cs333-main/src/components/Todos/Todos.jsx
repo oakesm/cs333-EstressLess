@@ -124,7 +124,6 @@ const handleDeleteCourse = useCallback(async (id) => {
     console.log(error)
   }
 }, [fetchData])
-
   useEffect(() => {
     fetchData()
   }, [fetchData])
@@ -134,6 +133,7 @@ const visibleAssignments = assignments
       if (selectedCourse !== 'all' && a.courseId?._id !== selectedCourse) return false
       return true
     })
+    // returns course assignments by filter type
     .sort((a, b) => {
       if (sortBy === 'dueDateAsc') {
         return new Date(a.dueDate) - new Date(b.dueDate)

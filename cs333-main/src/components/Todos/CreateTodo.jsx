@@ -25,7 +25,7 @@ const combinedDueDate = new Date(`${dueDate}T${dueTime || '23:59'}`).toISOString
       notes: notes.trim(),
       completed: false,
     })
-
+// gives empty values to assignments except for time
     setTitle('')
     setDueDate('')
     setDueTime('23:59')
@@ -40,12 +40,12 @@ const combinedDueDate = new Date(`${dueDate}T${dueTime || '23:59'}`).toISOString
         value={title}
         onChange={(e) => setTitle(e.target.value)}
         placeholder="Assignment title"
-        required
+        required // assignment title required
       />
       <select
         value={courseId || courses[0]?._id || ''}
         onChange={(e) => setCourseId(e.target.value)}
-        required
+        required // course required
       >
         {courses.length === 0 && <option value="">Add a class first</option>}
         {courses.map((course) => (
@@ -55,11 +55,11 @@ const combinedDueDate = new Date(`${dueDate}T${dueTime || '23:59'}`).toISOString
         ))}
       </select>
        <div className="date-time-row">
-     <input
+     <input // gives date and time for assignments
        type="date"
        value={dueDate}
        onChange={(e) => setDueDate(e.target.value)}
-       required
+       required 
      />
      <input
        type="time"
@@ -67,7 +67,7 @@ const combinedDueDate = new Date(`${dueDate}T${dueTime || '23:59'}`).toISOString
        onChange={(e) => setDueTime(e.target.value)}
      />
    </div>
-      <select
+      <select // gives priority options for assignments
         value={priority}
         onChange={(e) => setPriority(e.target.value)}
         className={priority === '' ? 'select-placeholder' : ''}
@@ -77,7 +77,7 @@ const combinedDueDate = new Date(`${dueDate}T${dueTime || '23:59'}`).toISOString
         <option value="medium">Medium Priority</option>
         <option value="high">High Priority</option>
       </select>
-      <input
+      <input // lets notes be added
         type="text"
         value={notes}
         onChange={(e) => setNotes(e.target.value)}

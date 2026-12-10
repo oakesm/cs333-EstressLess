@@ -97,8 +97,8 @@ export function CreateCourse({
                       handleDeleteCourse(course._id)
                     }
                   }}
-                  title="Delete class"
-                >
+                  title="Delete class" // x button to delete a course
+                > 
                   ×
                 </button>
               </div>

@@ -5,6 +5,7 @@ import { TodoCheckbox } from './TodoCheckbox'
 import { Button } from '../common/Button'
 import { getContrastTextColor } from '../../utils/colors'
 
+// gets date and sets time to 23:59
 function toLocalParts(isoString) {
   if (!isoString) return { date: '', time: '23:59' }
   const d = new Date(isoString)
@@ -15,12 +16,12 @@ function toLocalParts(isoString) {
   }
 }
 
+// sets temporary title, priority, notes, due date and time for each assignment
 export function Todo({ assignment, handleUpdate, handleDelete }) {
   const [isEdit, setIsEdit] = useState(false)
   const [tempTitle, setTempTitle] = useState(assignment.title) // keep assignment title in state for each time rendered
   const [tempPriority, setTempPriority] = useState(assignment.priority || '') // keep assignment priority in state
   const [tempNotes, setTempNotes] = useState(assignment.notes || '') // keep notes in state
-
   const initial = toLocalParts(assignment.dueDate)
 const [tempDueDate, setTempDueDate] = useState(initial.date) // sets due date in state
 const [tempDueTime, setTempDueTime] = useState(initial.time) // sets due time in state
@@ -92,8 +93,8 @@ const formattedDate = new Date(assignment.dueDate).toLocaleString(undefined, {
            />
               <select
                 value={tempPriority}
-                onChange={(e) => setTempPriority(e.target.value)}
-              >
+                onChange={(e) => setTempPriority(e.target.value)} //sets priority for assignment
+              > 
                 <option value="">No Priority</option>
                 <option value="low">Low Priority</option>
                 <option value="medium">Medium Priority</option>
